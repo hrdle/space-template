@@ -1,0 +1,44 @@
+# space-template
+
+What the main's folder is given: the rules that tell the main how to behave,
+the `new-space` skill, and the files a new space starts from. Hrdle fetches
+this repository's newest tag, so changing how the main behaves or how a space
+is made is a tag here, not a Hrdle release.
+
+## Layout
+
+`template.json` is the manifest:
+
+- `version` - this template's version. It must match the tag (`v0.1.0` is `0.1.0`)
+- `runtime` - the contract between Hrdle and a space's code: how a space is
+  started, what it is handed (`c.env.DB`, the environment), how it is served.
+  Raise it only when that contract changes. A Hrdle that does not know a
+  runtime skips the tag and keeps the newest one it does know
+- `managed` - files Hrdle keeps up to date in the main's folder, rewritten
+  whenever they differ. `to` must stay under `.claude/`
+- `initial` - files written once, when missing, and then left to the person
+- `partials` - text shared by several files, inserted where `{{name}}` appears
+
+The folders here are not named `.claude`: a checkout of this repository would
+otherwise load them as its own rules and skills.
+
+## Placeholders
+
+Filled in by Hrdle when it writes a file:
+
+| | |
+|---|---|
+| `{{product}}` | The product's name |
+| `{{binary}}` | Its command name |
+| `{{server}}` | Where this machine's server is reached |
+| `{{version}}`, `{{runtime}}` | From `template.json` |
+| `{{contract}}` | `partials/contract.md` |
+
+## Releasing
+
+1. Change the files, and `version` in `template.json`
+2. Tag it: `git tag v<version> && git push --tags`
+
+Every Hrdle with the main switched on picks it up within a day, and rewrites
+the managed files. Spaces already made are not changed; a space records the
+`version` it started from in its `space.json`.
