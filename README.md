@@ -18,6 +18,14 @@ is made is a tag here, not a Hrdle release.
   whenever they differ. `to` must stay under `.claude/`
 - `initial` - files written once, when missing, and then left to the person
 - `partials` - text shared by several files, inserted where `{{name}}` appears
+- `samples` - sample spaces, written into `spaces/<name>/` once per space and
+  never again: deleted, a sample stays deleted, and a newer version of it does
+  not overwrite what the person made of it. A space of that name that is
+  already there is left alone. Hrdle records what it placed in
+  `.<binary>/samples.json`
+- `greeting` - a file whose text is sent to the main when it starts in a
+  folder with no conversation yet, so its first reply shows what it does. The
+  chat leaves that prompt out and shows only the reply
 
 The folders here are not named `.claude`: a checkout of this repository would
 otherwise load them as its own rules and skills.
