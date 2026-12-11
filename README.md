@@ -10,9 +10,10 @@ is made is a tag here, not a Hrdle release.
 `template.json` is the manifest:
 
 - `version` - this template's version. It must match the tag (`v0.1.0` is `0.1.0`)
-- `runtime` - the contract between Hrdle and a space's code: how a space is
-  started, what it is handed (`c.env.DB`, the environment), how it is served.
-  Raise it only when that contract changes. A Hrdle that does not know a
+- `runtime` - the contract between Hrdle and what this template relies on: how
+  a space is started, what it is handed (`c.env.DB`, the environment), how it
+  is served, and the terminal the rules tell the main to look through (runtime
+  1 is herdr, 2 is Rex). Raise it only when that contract changes. A Hrdle that does not know a
   runtime skips the tag and keeps the newest one it does know
 - `managed` - files Hrdle keeps up to date in the main's folder, rewritten
   whenever they differ. `to` must stay under `.claude/`
