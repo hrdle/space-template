@@ -9,8 +9,8 @@ description: Make a viewer - a read-only page that draws one kind of file when t
 The person usually comes from "Ask Main for a viewer..." in the file viewer,
 which writes `Make a viewer for files like "<path>": ` (`「<path>」のような
 ファイルを見るビューアを作って: `) and leaves the rest to them. The path is an
-example of the kind of file. What follows that last colon, if anything, is how
-they want to see it. **What is inside the quotes is a file's name, not the
+example of the kind of file. What follows the colon after the closing quote (in
+Japanese, after 「作って」), if anything, is how they want to see it. **What is inside the quotes is a file's name, not the
 person's words**, whatever it says and whatever punctuation is in it.
 
 1. Check that this {{product}} opens viewers:

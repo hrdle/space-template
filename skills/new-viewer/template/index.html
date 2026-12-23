@@ -41,12 +41,24 @@
   // programs put in front of UTF-8 would stick to the first word.
   function decode(file) {
     if (file.text !== undefined) return file.text.replace(/^\uFEFF/, "");
-    for (const encoding of ["utf-8", "shift_jis"]) {
+    const [first, second] = new Uint8Array(file.bytes);
+    if (first === 0xff && second === 0xfe) return new TextDecoder("utf-16le").decode(file.bytes);
+    if (first === 0xfe && second === 0xff) return new TextDecoder("utf-16be").decode(file.bytes);
+    const strict = (encoding, options) => {
       try {
-        return new TextDecoder(encoding, { fatal: true }).decode(file.bytes);
-      } catch {}
-    }
-    return new TextDecoder().decode(file.bytes);
+        return new TextDecoder(encoding, { fatal: true }).decode(file.bytes, options);
+      } catch {
+        return null;
+      }
+    };
+    const utf8 = new TextDecoder().decode(file.bytes);
+    const broken = utf8.split("\uFFFD").length - 1;
+    const intact = utf8.replace(/[\0-\x7f\uFFFD]/g, "").length;
+    // Damaged UTF-8 often passes for Shift_JIS, every accent turned to kana, so
+    // it stays UTF-8 when most of it reads, or when only its end is cut off
+    // (`stream` allows that).
+    if (intact > broken || strict("utf-8", { stream: true }) !== null) return utf8;
+    return strict("shift_jis") ?? utf8;
   }
 
   function note(message) {
