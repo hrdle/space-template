@@ -30,11 +30,23 @@
 
   // Replace this: draw `text` into `view`. Called again for the same file when
   // the theme changes, so it starts from an empty `view`. For a file that is
-  // not text, use `file.bytes` and drop the decoding below.
+  // not text, use `file.bytes` and drop `decode`.
   function draw(text, file) {
     const pre = document.createElement("pre");
     pre.textContent = text;
     view.append(pre);
+  }
+
+  // A text comes as bytes when it is over about 1MB or not UTF-8. The mark some
+  // programs put in front of UTF-8 would stick to the first word.
+  function decode(file) {
+    if (file.text !== undefined) return file.text.replace(/^\uFEFF/, "");
+    for (const encoding of ["utf-8", "shift_jis"]) {
+      try {
+        return new TextDecoder(encoding, { fatal: true }).decode(file.bytes);
+      } catch {}
+    }
+    return new TextDecoder().decode(file.bytes);
   }
 
   function note(message) {
@@ -51,13 +63,13 @@
   }
 
   addEventListener("message", (e) => {
-    if (e.data?.type !== "viewer:file") return;
+    // Another frame on the screen can post here too.
+    if (e.source !== parent.parent || e.data?.type !== "viewer:file") return;
     const { file, theme } = e.data;
     applyTheme(theme);
     view.replaceChildren();
     try {
-      // A text file over about 1MB comes as bytes.
-      const text = file.text ?? new TextDecoder().decode(file.bytes);
+      const text = decode(file);
       if (text.trim() === "") note("Empty file");
       else draw(text, file);
     } catch (err) {
