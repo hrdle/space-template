@@ -1,7 +1,8 @@
 # space-template
 
 What the main's folder is given: the rules that tell the main how to behave,
-the `new-space` skill, and the files a new space starts from. Hrdle fetches
+the `new-space` and `new-viewer` skills, and the files a new space or a new
+viewer starts from. Hrdle fetches
 this repository's newest tag, so changing how the main behaves or how a space
 is made is a tag here, not a Hrdle release.
 
@@ -14,7 +15,9 @@ is made is a tag here, not a Hrdle release.
   a space is started, what it is handed (`c.env.DB`, the environment), how it
   is served, and the terminal the rules tell the main to look through (runtime
   1 is herdr, 2 is Rex). Raise it only when that contract changes. A Hrdle that does not know a
-  runtime skips the tag and keeps the newest one it does know
+  runtime skips the tag and keeps the newest one it does know. Viewers are not
+  part of it: the `new-viewer` skill asks the server whether it opens them, so
+  a Hrdle without them still gets the rest of a tag
 - `managed` - files Hrdle keeps up to date in the main's folder, rewritten
   whenever they differ. `to` must stay under `.claude/`
 - `initial` - files written once, when missing, and then left to the person
@@ -42,6 +45,7 @@ Filled in by Hrdle when it writes a file:
 | `{{server}}` | Where this machine's server is reached |
 | `{{version}}`, `{{runtime}}` | From `template.json` |
 | `{{contract}}` | `partials/contract.md` |
+| `{{viewer_contract}}` | `partials/viewer-contract.md` |
 
 ## Releasing
 
