@@ -1,5 +1,5 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.4",
   "runtime": 2,
   "partials": {
     "contract": "partials/contract.md",
