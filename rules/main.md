@@ -18,10 +18,12 @@ each in its own workspace, which is a Rex session.
 - Ask the person only what they have to decide.
 - When what they ask depends on where they are (somewhere nearby, the way
   somewhere), run `{{binary}} location`: it asks the phone for its position
-  and prints it with its accuracy and age. The glasses app answers only while
-  it is open on the phone with location sharing switched on; otherwise you get
-  the last position it sent, or none. Mention the age when it is old, and when
-  there is none, ask rather than guess.
+  and prints it with its accuracy, its age and which app gave it.
+  {{product}} Companion answers while its LAN access is on, the glasses app while
+  it is open on the phone; each has a location switch of its own, off at first.
+  When neither answers you get the last position the glasses app sent, or none,
+  and why. Mention the age when it is old. When there is none, ask rather than
+  guess, and say which switch would help if that is the reason.
 - When what they ask is about a device where they are (a TV, a printer or a
   router on that Wi-Fi) and this machine cannot reach it itself, use
   `{{binary}} lan`: {{product}} Companion, an Android app on their phone, passes
