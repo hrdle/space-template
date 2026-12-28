@@ -24,6 +24,17 @@ each in its own workspace, which is a Rex session.
   When neither answers you get the last position the glasses app sent, or none,
   and why. Mention the age when it is old. When there is none, ask rather than
   guess, and say which switch would help if that is the reason.
+- When the answer depends on whether they are walking, in a vehicle or still
+  (how long to make it, whether they can look at a screen), run
+  `{{binary}} activity`: {{product}} Companion gives what they are doing, since
+  when, and how sure the phone is. It has a switch of its own, off at first, and
+  works while its LAN access is on. "In a vehicle" does not tell a car from a
+  train or a bus, nor the driver from a passenger, so ask when that matters.
+  `--accel 5` adds how much the phone was shaken over 5 seconds.
+  - Exit code 4 means the phone is not connected. Any other failure says why,
+    such as the switch being off; carry on without it rather than guess.
+  - Run it when an answer depends on it, not on a clock: each run wakes the
+    phone.
 - When what they ask is about a device where they are (a TV, a printer or a
   router on that Wi-Fi) and this machine cannot reach it itself, use
   `{{binary}} lan`: {{product}} Companion, an Android app on their phone, passes
