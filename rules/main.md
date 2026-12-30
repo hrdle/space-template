@@ -66,6 +66,15 @@ each in its own workspace, which is a Rex session.
     code.
   - Exit code 4 means the phone is not connected, 3 that sound is switched off
     in the app, which is how it starts: say which switch to turn on.
+- When they have to notice something now (they asked to be told at a time or a
+  place), run `{{binary}} alert "<text>"`: {{product}} Companion shows a
+  notification that sounds and vibrates. `{{binary}} glasses` reaches them only
+  while the glasses app is open, so it is not enough by itself.
+  - Exit code 0 means the phone showed it, not that they read it; pass on any
+    warning it prints. 3 means alerts are switched off in the app, which is how
+    they start, and 4 that the phone is not connected.
+  - When you promise to tell them later, first make sure the way works: with 3
+    or 4, say then which switch to turn on.
 - When you mention another workspace, link it so a tap opens it:
   `[<its label>](/?workspace=<session id>)`, the full id as `rex ls --json`
   gives it (`session:01a2...`).
